@@ -1,5 +1,5 @@
 <script>
-import { mapState, mapGetters, mapActions, mapMutations } from "vuex";
+import { mapState } from "vuex";
 
 export default {
   name: "PasswordInputForm",
@@ -28,35 +28,21 @@ export default {
     ...mapState({
       myValue: (state) => state.myValue,
       darkMode: (state) => state.darkMode,
-      // inputEmail: (state) => state.inputEmail,
     }),
-
-    // ...mapGetters(["someGetter"]),
   },
 
   methods: {
-    // ...mapActions(["someAction"]),
-    // ...mapMutations(["someMutation"]),
     clickBack() {
       this.$store.commit("setValidEmail", false);
-      // this.$emit("inputEmail", this.inputEmail);
     },
     login() {
-      if (this.inputEmail == "a@a.c" && this.password == "a") {
-        const currentLanguage = this.$route.params.lang || "en-US";
-        this.$router.push({
-          name: "Dashboard",
-          // params: { lang: currentLanguage },
-        });
+      if (this.inputEmail === "a@a.c" && this.password === "a") {
+        this.$router.push({ name: "Dashboard" });
       } else {
         this.errorMessage = this.$t("invalid_credentials");
       }
     },
   },
-
-  created() {},
-  unmounted() {},
-  mounted() {},
 };
 </script>
 

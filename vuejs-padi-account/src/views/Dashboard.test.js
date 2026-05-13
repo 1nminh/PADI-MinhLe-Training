@@ -1,5 +1,4 @@
-// Dashboard.spec.js
-
+import { describe, it, beforeEach, expect, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import Dashboard from "./Dashboard.vue";
 import { createStore } from "vuex";
@@ -28,7 +27,7 @@ describe("Dashboard.vue", () => {
 
   it("loads users on mount", async () => {
     // Mock fetchUsers action
-    store.dispatch = jest.fn();
+    store.dispatch = vi.fn();
 
     await wrapper.vm.$options.mounted.call(wrapper.vm);
 
@@ -37,7 +36,7 @@ describe("Dashboard.vue", () => {
   });
 
   it("adds new user", async () => {
-    store.dispatch = jest.fn();
+    store.dispatch = vi.fn();
 
     // Mock the input fields
     const nameInput = wrapper.find('input[placeholder="Name"]');

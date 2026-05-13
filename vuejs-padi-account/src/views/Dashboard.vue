@@ -1,5 +1,14 @@
 <script>
-import { mapState, mapGetters, mapActions, mapMutations } from "vuex";
+import { mapGetters, mapActions } from "vuex";
+
+const DEFAULT_AVATAR_URL =
+  "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/1223.jpg";
+
+const emptyUser = () => ({
+  name: "",
+  avatar: DEFAULT_AVATAR_URL,
+  country: "",
+});
 
 export default {
   name: "Dashboard",
@@ -7,12 +16,7 @@ export default {
     return {
       isLoading: true,
       isAddingNew: false,
-      newUser: {
-        name: "",
-        avatar:
-          "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/1223.jpg",
-        country: "",
-      },
+      newUser: emptyUser(),
     };
   },
   computed: {
@@ -33,12 +37,7 @@ export default {
       try {
         await this.$store.dispatch("createUser", this.newUser);
         this.isAddingNew = false;
-        this.newUser = {
-          name: "",
-          avatar:
-            "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/1223.jpg",
-          country: "",
-        };
+        this.newUser = emptyUser();
         this.scrollToBottom();
       } catch (error) {
         console.error("Error adding new user:", error);
@@ -76,8 +75,7 @@ export default {
       <li v-if="isAddingNew" class="table-row">
         <div class="col col-1">{{ getUsers.length + 1 }}</div>
         <div class="col col-2">
-          <img :src="this.newUser.avatar" alt="User Avatar" class="avatar" />
-          <!-- <input v-model="newUser.avatar" placeholder="Avatar URL" /> -->
+          <img :src="newUser.avatar" alt="User Avatar" class="avatar" />
         </div>
         <div class="col col-3">
           <input v-model="newUser.name" placeholder="Name" />
