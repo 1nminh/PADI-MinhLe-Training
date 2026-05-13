@@ -1,6 +1,6 @@
 <script>
-import { mapState, mapGetters, mapActions, mapMutations } from "vuex";
-import { debounce } from "lodash";
+import { mapState } from "vuex";
+import { debounce } from "lodash-es";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,26 +28,9 @@ export default {
     ...mapState({
       myValue: (state) => state.myValue,
       darkMode: (state) => state.darkMode,
-      //use for 1 way binding v model
-      // inputEmail: (state) => state.inputEmail,
     }),
-
-    //use for 2 way binding
-    // inputEmail: {
-    //   get() {
-    //     return this.$store.state.inputEmail;
-    //   },
-    //   set(value) {
-    //     this.updateStoreEmail(value);
-    //   },
-    // },
-    // ...mapGetters(["someGetter"]),
   },
   methods: {
-    // ...mapActions(["someAction"]),
-    // ...mapMutations(["someMutation"]),
-
-    // async clickForward() {
     clickForward() {
       if (!this.inputEmail) {
         this.displayBlankEmailWarning = true;
@@ -55,7 +38,6 @@ export default {
       } else if (emailRegex.test(this.inputEmail)) {
         this.$store.commit("setValidEmail", true);
         this.$emit("inputEmail", this.inputEmail);
-        // this.$store.commit("setInputEmail", this.inputEmail);
         this.displayWarningEmail = false;
         this.displayBlankEmailWarning = false;
       } else {
@@ -63,7 +45,6 @@ export default {
         this.displayWarningEmail = true;
         this.displayBlankEmailWarning = false;
       }
-      // await this.$store.dispatch("validateEmail", this.inputEmail);
     },
     handleEmailInputDebounced: debounce(function () {
       if (!this.inputEmail) {
@@ -77,33 +58,10 @@ export default {
         this.displayBlankEmailWarning = false;
       }
     }, 500),
-
-    //use for 2 way binding
-    // updateStoreEmail(value) {
-    //   this.$store.commit("setInputEmail", value);
-    //   this.handleEmailInputDebounced();
-    // },
-
-    //use for 1 way binding v model
-    // updateEmail(event) {
-    //   this.$store.commit("setInputEmail", event.target.value);
-    //   this.handleEmailInputDebounced();
-    // },
   },
 
-  created() {
-    const stateValue = this.$store.state.stateKey;
-
-    // Dispatch action
-    // this.$store.dispatch("actionName", payload);
-
-    // Commit mutation
-    // this.$store.commit("mutationName", payload);
-  },
-  unmounted() {},
   mounted() {
     this.$store.commit("setValidEmail", false);
-    // this.$store.commit("setInputEmail", null);
   },
 };
 </script>
@@ -128,16 +86,6 @@ export default {
           }"
           @input="handleEmailInputDebounced"
         />
-        <!-- use for 1 way binding v model -->
-        <!-- <input
-          :value="inputEmail"
-          @input="updateEmail"
-          placeholder="Email"
-          class="login-container__input-text margin-10"
-          :class="{
-            'warning-border': displayWarningEmail || displayBlankEmailWarning,
-          }"
-        /> -->
         <span v-if="displayWarningEmail" class="warning-text">
           {{ $t("enter_valid_email") }}
         </span>

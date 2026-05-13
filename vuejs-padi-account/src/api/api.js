@@ -10,7 +10,6 @@ const apiClient = axios.create({
 export const fetchUsersAPI = async () => {
   try {
     const response = await apiClient.get("/user");
-    // return response.data;
     return Array.isArray(response.data) ? response.data : [response.data];
   } catch (error) {
     console.error("Error fetching users:", error);

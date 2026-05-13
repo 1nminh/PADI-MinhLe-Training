@@ -1,7 +1,7 @@
 <script>
 import UsernameInputForm from "@/components/UsernameInputForm.vue";
 import PasswordInputForm from "@/components/PasswordInputForm.vue";
-import { mapState, mapGetters, mapActions, mapMutations } from "vuex";
+import { mapState } from "vuex";
 
 export default {
   name: "Login",

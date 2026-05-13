@@ -1,9 +1,5 @@
 <script>
-import { get } from "lodash-es";
-
 export default {
-  props: {},
-
   data() {
     return {
       firstName: "John",
@@ -13,8 +9,6 @@ export default {
       error: null,
       activeClass: "active",
       errorClass: "text-danger",
-      activeColor: "red",
-      fontSize: 30,
       styleObject: {
         color: "red",
         fontSize: "13px",
@@ -36,13 +30,10 @@ export default {
   },
   computed: {
     fullName: {
-      // getter
       get() {
         return this.firstName + " " + this.lastName;
       },
-      // setter
       set(newValue) {
-        // Note: we are using destructuring assignment syntax here.
         [this.firstName, this.lastName] = newValue.split(" ");
       },
     },
@@ -55,31 +46,6 @@ export default {
     evenNumbers() {
       return this.numbers.filter((n) => n % 2 === 0);
     },
-  },
-
-  methods: {
-    dog() {
-      return;
-    },
-  },
-  created() {},
-  unmounted() {},
-  mounted() {
-    console.log(`Exp1 component`);
-
-    console.log(this.fullName);
-
-    this.fullName = "ABC DEF";
-    console.log(this.fullName);
-
-    const parentMessage = "Parent";
-    const items = [{ message: "Foo" }, { message: "Bar" }];
-
-    items.forEach((item, index) => {
-      // has access to outer scope `parentMessage`
-      // but `item` and `index` are only available in here
-      console.log(parentMessage, item.message, index);
-    });
   },
 };
 </script>
@@ -105,35 +71,38 @@ export default {
   <button @click="awesome = !awesome">Toggle</button>
 
   <h1 v-if="awesome">Vue is awesome!</h1>
-  <h1 v-else>Oh no 😢</h1>
+  <h1 v-else>Oh no</h1>
 
   <h1 v-show="isShow">Hello!</h1>
 
-  <li v-if="awesome" v-for="item in items" :key="item.id">
-    {{ item.message }}
-  </li>
-  <li v-for="(item, index) in items">
+  <template v-if="awesome">
+    <li v-for="item in items" :key="item.id">
+      {{ item.message }}
+    </li>
+  </template>
+  <li v-for="(item, index) in items" :key="`row-${item.id}`">
     {{ parentMessage }} - {{ index }} - {{ item.message }}
   </li>
 
   <div>destructuring function arguments</div>
-  <li v-for="{ message } in items">
+  <li v-for="({ message }, index) in items" :key="`msg-${index}`">
     {{ message }}
   </li>
-  <!-- with index alias -->
-  <li v-for="({ message }, index) in items">{{ message }} {{ index }}</li>
+  <li v-for="({ message }, index) in items" :key="`msg-idx-${index}`">
+    {{ message }} {{ index }}
+  </li>
 
   <div>v-for with an Object</div>
   <ul>
-    <li v-for="(value, key, index) in myObject">
+    <li v-for="(value, key, index) in myObject" :key="key">
       {{ index }}. {{ key }}: {{ value }}
     </li>
   </ul>
 
-  <span v-for="n in 10">{{ n }}</span>
+  <span v-for="n in 10" :key="n">{{ n }}</span>
 
   <div>Displaying Filtered/Sorted Results</div>
-  <li v-for="n in evenNumbers">{{ n }}</li>
+  <li v-for="n in evenNumbers" :key="n">{{ n }}</li>
 </template>
 
 <style scoped>

@@ -33,23 +33,14 @@ export default {
     };
   },
   computed: {
-    // a computed getter
     publishedBooksMessage() {
-      // `this` points to the component instance
-      // return this.author.books.length > 0 ? "Yes" : "No";
       return this.count > 5 ? "Yes" : "No";
     },
-    // increment() {
-    //   console.log(typeof count);
-    //   this.count += count;
-    //   console.log(count);
-    // },
   },
 
   methods: {
     async increment() {
       this.count++;
-
       await nextTick();
     },
     clickDebounce() {
@@ -60,19 +51,11 @@ export default {
     this.debouncedClick = debounce.debounce(this.clickDebounce, 500);
   },
   unmounted() {
-    // also a good idea to cancel the timer
-    // when the component is removed
     this.debouncedClick.cancel();
   },
   mounted() {
-    console.log("Exp0 component");
-    console.log(`The initial count is ${this.count}.`);
     this.count = 2;
-
-    const newObject = {};
-    this.someObject = newObject;
-
-    console.log(newObject === this.someObject);
+    this.someObject = {};
   },
 };
 </script>
@@ -80,28 +63,14 @@ export default {
 <template>
   <h1>{{ msg }}</h1>
 
-  <p>Using text interpolation: <span v-html="testProps"></span></p>
+  <p>Using text interpolation: <span>{{ testProps }}</span></p>
 
-  <div v-bind:id="dynamicId">bb</div>
+  <div :id="dynamicId">bb</div>
   <div :id="dynamicId" :class="dynamicId">aa</div>
 
   <button :disabled="isButtonDisabled">Button</button>
 
   <div v-bind="objectOfAttrs">v bind object attributes</div>
-
-  <!-- <div>
-    {{ number + 1 }}
-
-    {{ ok ? "YES" : "NO" }}
-
-    {{ message.split("").reverse().join("") }}
-
-    <div :id="`list-${id}`"></div>
-  </div> -->
-
-  <!-- <time :title="toTitleDate(date)" :datetime="date">
-    {{ formatDate(date) }}
-  </time> -->
 
   <p v-if="seen">Now you see me</p>
 
